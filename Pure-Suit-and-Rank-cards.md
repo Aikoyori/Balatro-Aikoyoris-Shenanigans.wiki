@@ -14,7 +14,7 @@ AKYRS_CROSSMOD.suit_to_atlas_map["akysh_tree"] = -- for suit Tree 🌲
 For more advanced usage, you may hook into `AKYRS.other_mods_suit_to_atlas(suit_key, card)` and `AKYRS.other_mods_rank_to_atlas(rank_key, card)` for more control over what you want to show.
 
 ## Art Guide
-### Pure Suit
+### Pure Suits
 To make simple Pure Suit, simply take an Ace, remove the rank, invert the fill, crop to card size, cut the corners and add back the suit icons.
 
 <img width="100" alt="image" src="https://github.com/user-attachments/assets/047c1634-ff03-4284-ad8d-f6c513ac6da1" />
