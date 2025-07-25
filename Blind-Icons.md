@@ -177,7 +177,7 @@ DescriptionDummy={
 
 And it should work!
 
-### Adding custom difficulty icons
+## Adding custom difficulty icons
 
 Similarly to how custom icons can be created, you may omit hooking into `AKYRS.other_mods_blind_icons` and suffix the end of your key with "_blind" then use the built in `blind.debuff.akyrs_blind_difficulty` to set your difficulty
 
