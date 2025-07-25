@@ -91,3 +91,93 @@ This section of the page lists Blind properties you can set to use the preexisti
     - Setting this for a blind prevents it from being skipped in Blind Select
         - This might seem like a pointless property but some mods do in fact allow boss blinds to appear in place for Small Blind and Big Blind so this prevents them from being skipped in that part
 
+## Adding Fully Custom Blind Icons
+> [!WARNING]
+> This only works with 0.2.0-alpha-250725i and newer! Update your mod if it's older.
+
+> [!WARNING]
+> This whole part will require you to put it in the special file if your mod priority is lower than (or equal to) 700.
+
+
+### Step 1. Register your assets so that it can be used
+In this step, you will have to hook to `AKYRS.other_mods_blind_icons_pos(key)`
+Here is a skeleton for you.
+```lua
+local original_blind_icon_pos = AKYRS.other_mods_blind_icons_pos
+AKYRS.other_mods_blind_icons_pos = function(key)
+    -- insert your code over here
+    return original_blind_icon_pos(key)
+end
+```
+For this function, you will need to return asset atlas from `G.ASSET_ATLAS` as first return value and `pos` as second value.
+Here's an example that uses the original asset's icon. The `pos` value is the exact same `pos` as when you define anything else.
+
+```lua
+local original_blind_icon_pos = AKYRS.other_mods_blind_icons_pos
+AKYRS.other_mods_blind_icons_pos = function(key)
+    if key == "akysh_no_perkeo" then -- [A] it is advised to put your mod prefix in this to not clash with other mods if you're doing the special file method
+        return G.ASSET_ATLAS["akyrs_aikoyoriMiscIcons"], { x = 2, y = 0 } -- don't forget your mod's prefix if you use your own atlas
+    end -- another note, this icon was actually planned for something else but for now it's unused
+    return original_blind_icon_pos(key)
+end
+
+```
+Do above as many icons as you need.
+
+### Step 2. Hook so that the icons show up
+Now that you got the function to return the assets object and position of it, you'll have to tell the game to display these icons on certain conditions
+Skeleton:
+```lua
+local original_other_mods_blind_icon = AKYRS.other_mods_blind_icons
+AKYRS.other_mods_blind_icons = function(blind,ability_text_table,extras,data)
+    -- no need to return on this one
+    original_other_mods_blind_icon(blind,ability_text_table,extras,data)
+end
+```
+You can do it like me and put everything in `blind.debuff` or any other conditions for the blind.
+```lua
+local original_other_mods_blind_icon = AKYRS.other_mods_blind_icons
+AKYRS.other_mods_blind_icons = function(blind,ability_text_table,extras,data)
+    if blind.debuff.akysh_no_perkeo then
+        AKYRS.generate_icon_blinds("akysh_no_perkeo",data) -- Don't forget the prefix if you have it in [A]!
+    end
+    original_other_mods_blind_icon(blind,ability_text_table,extras,data)
+end
+```
+### Step 3. Put Text on the icons
+One last thing you have to do is to add localization for these icons. First, you will have to create a new `AKYRS.DescriptionDummy` for localization as they are a helper for creating more fancy `info_queue` of the mod.
+All you have to do in this step is to do it like this.
+```lua
+AKYRS.DescriptionDummy{
+    key = "no_perkeo,
+}
+```
+or if you are using special file...
+```lua
+AKYRS.DescriptionDummy{
+    prefix_config = false, -- [B] // only do this if you
+    key = "dd_akysh_no_perkeo", -- [C]
+    -- you can do key = "no_perkeo" if you are not using special file
+}
+```
+> [!NOTE]
+> Due to how special files are loaded, if you are using special file, you will have to set `prefix_config` to `false` on [B] and define the object by typing the full key in [C].
+
+For the time being, you can only localize it in `descriptions.DescriptionDummy[<your key with prefix>]`. (Which should be where you localize static text anyway)
+```lua
+DescriptionDummy={
+    dd_akysh_no_perkeo = {
+        name = "No Perkeo",
+        text = {
+            "Destroy Perkeo on sight",
+        }
+    }
+},
+```
+
+And it should work!
+
+### Adding custom difficulty icons
+
+Similarly to how custom icons can be created, you may omit hooking into `AKYRS.other_mods_blind_icons` and suffix the end of your key with "_blind" then use the built in `blind.debuff.akyrs_blind_difficulty` to set your difficulty
+
