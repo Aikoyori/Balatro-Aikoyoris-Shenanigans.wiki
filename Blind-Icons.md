@@ -81,3 +81,13 @@ This section of the page lists Blind properties you can set to use the preexisti
 > Post Win Blind and Endless Blinds might seem the same to an average eye but they are not exactly the same.
 > Post Win Blinds can appear as a choice in rerolls if you are above the winning ante and you have not won yet.
 > Yes, it's niche but ¯\\\_(ツ)\_/¯
+
+- `blind.debuff.akyrs_cannot_be_overridden`
+    - Setting this for a blind prevents it from being overridden once it's set
+        - This might be confusing but all that it does is make it so that the blind cannot change mid-blind to something else
+        - Some mods do in fact change the blind mid-blind (such as mine) but they are niche.
+
+- `blind.debuff.akyrs_cannot_be_skipped`
+    - Setting this for a blind prevents it from being skipped in Blind Select
+        - This might seem like a pointless property but some mods do in fact allow boss blinds to appear in place for Small Blind and Big Blind so this prevents them from being skipped in that part
+
