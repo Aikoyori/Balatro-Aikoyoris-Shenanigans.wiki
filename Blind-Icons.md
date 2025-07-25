@@ -18,8 +18,7 @@ The Blind looks fine in Blind collection page. But how about in game?
 <img width="260" height="338" alt="image" src="https://github.com/user-attachments/assets/56d7074c-6fb3-46e7-8614-18ac6c76b3f9" />
 
 In this image, you can barely read it.
-<img width="700" height="648" alt="Discord_20250725-221334" src="https://github.com/user-attachments/assets/ee54354b-eb0c-4c01-b108-2d5fa059b713" />
- It gets worse. That's why I created this system to make use of Balatro's info_queue style system.
+It gets worse. That's why I created this system to make use of Balatro's info_queue style system.
 </details>
 
 ## Using preexisting icons included with the mod
