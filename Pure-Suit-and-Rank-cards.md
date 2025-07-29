@@ -24,6 +24,10 @@ To make simple Pure Suit, simply take an Ace, remove the rank, invert the fill, 
 <img width="100" alt="image" src="https://github.com/user-attachments/assets/353cced9-8577-4c3a-b262-291f73232683" />
 <img width="100" alt="image" src="https://github.com/user-attachments/assets/016731d3-5c68-4dc4-a26d-1067c82b7a96" />
 
+You might also want to add a white outline in the center for clarity.
+
+#### High Contrast Suits
+
 For High Contrast Suit, you will also need to add a gradient to everything on the card.
 
 Included with the mod file is this thing here
