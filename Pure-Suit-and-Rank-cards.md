@@ -4,12 +4,12 @@ These cards only have an element to them but not both. You can use these to make
 
 ## Adding your Custom Suit and Rank support
 
-Simply defining `AKYRS_CROSSMOD.suit_to_atlas_map[<your suit key>]` and `AKYRS_CROSSMOD.rank_to_atlas_map[<your rank key>]` to a table that contains atlas object and position on the atlas.
+Simply defining `AKYRS_CROSSMOD.suit_to_atlas_map[<your suit key>]` and `AKYRS_CROSSMOD.rank_to_atlas_map[<your rank key>]` to a table that contains atlas **key** and position on the atlas.
 ```lua
-AKYRS_CROSSMOD.rank_to_atlas_map["akysh_baller"] = -- for rank Baller (B)
-        { G.ASSET_ATLAS['akysh_suit_rank'], { x = 0 , y = 0 } }
+AKYRS_CROSSMOD.rank_to_atlas_map["akysh_haid"] = -- for rank Baller (B)
+        { 'akysh_suit_rank', { x = 0 , y = 0 } }
 AKYRS_CROSSMOD.suit_to_atlas_map["akysh_tree"] = -- for suit Tree 🌲
-        { G.ASSET_ATLAS['akysh_suit_rank'], { x = 1 , y = 0 } }
+        { 'akysh_suit_rank', { x = 1 , y = 0 } }
 ```
 For more advanced usage, you may hook into `AKYRS.other_mods_suit_to_atlas(suit_key, card)` and `AKYRS.other_mods_rank_to_atlas(rank_key, card)` for more control over what you want to show.
 
