@@ -23,7 +23,7 @@ To make simple Pure Suit, simply take an Ace, remove the rank, invert the fill, 
 <img width="100" alt="image" src="https://github.com/user-attachments/assets/e82942f8-4ab2-4dec-bb07-3116360d1985" />
 <img width="100" alt="image" src="https://github.com/user-attachments/assets/353cced9-8577-4c3a-b262-291f73232683" />
 <img width="100" alt="image" src="https://github.com/user-attachments/assets/016731d3-5c68-4dc4-a26d-1067c82b7a96" />
-<img width="100" height="176" alt="image" src="https://github.com/user-attachments/assets/52337c97-e5b3-4082-9355-be18ff83710b" />
+<img width="100" alt="image" src="https://github.com/user-attachments/assets/52337c97-e5b3-4082-9355-be18ff83710b" />
 
 
 You might also want to add a white outline in the center for clarity and better separation between this and enhancements.
